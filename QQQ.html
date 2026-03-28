@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>给老QQ的封存信笺💚</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:"微软雅黑",sans-serif;}
+body{background:#f0f9f4;color:#333;}
+.lock-box{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(240,249,244,0.96);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:999;}
+.lock-box h2{color:#2e7d66;margin-bottom:25px;}
+.lock-box input{padding:13px;border:2px solid #5cbdaa;border-radius:9px;width:260px;font-size:16px;text-align:center;outline:none;}
+.lock-box button{margin-top:18px;padding:11px 35px;background:#5cbdaa;color:white;border:none;border-radius:9px;cursor:pointer;}
+.main-content{display:none;padding:30px 20px;max-width:900px;margin:0 auto;}
+.header{text-align:center;margin-bottom:30px;}
+.header h1{color:#2e7d66;}
+.header p{color:#5a7d72;}
+.box-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:30px;margin-bottom:40px;}
+.box-item{background:#fff;border-radius:16px;padding:30px 20px;text-align:center;box-shadow:0 4px 12px #d4e9df;cursor:pointer;transition:transform 0.3s;}
+.box-item:hover{transform:translateY(-5px);}
+.box-item h3{color:#3a8d77;font-size:18px;}
+.modal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.2);align-items:center;justify-content:center;z-index:998;}
+.modal-content{background:#fff;width:90%;max-width:600px;border-radius:16px;overflow:hidden;}
+.modal-header{background:#5cbdaa;color:white;padding:15px 20px;display:flex;justify-content:space-between;align-items:center;}
+.modal-body{padding:25px;max-height:70vh;overflow:auto;line-height:1.9;font-size:16px;white-space:pre-wrap;}
+.close-btn{border:none;background:none;color:white;font-size:20px;cursor:pointer;}
+.p1{background:#fff8e6;}
+.p2{background:#f0f8ff;}
+.p3{background:#fef2f2;}
+.p4{background:#f0f9f4;}
+</style>
+</head>
+<body>
+
+<div class="lock-box" id="lock">
+  <h2>输入专属秘密暗号 🔐</h2>
+  <input type="password" id="pwd" placeholder="输入密码">
+  <button onclick="checkPwd()">开启所有想念</button>
+</div>
+
+<div class="main-content" id="main">
+  <div class="header">
+    <h1>给老QQ的时光收纳盒 💚</h1>
+    <p>所有日子的想念，全都存在这里啦</p>
+  </div>
+  <div class="box-grid">
+    <div class="box-item" onclick="open1()"><h3>一些开心的事情</h3></div>
+    <div class="box-item" onclick="open2()"><h3>关于我们仨</h3></div>
+    <div class="box-item" onclick="open3()"><h3>一些大哭</h3></div>
+    <div class="box-item" onclick="open4()"><h3>碎碎念</h3></div>
+  </div>
+</div>
+
+<div class="modal" id="m">
+  <div class="modal-content">
+    <div class="modal-header"><span id="mt"></span><button class="close-btn" onclick="closeM()">×</button></div>
+    <div class="modal-body" id="mc"></div>
+  </div>
+</div>
+
+<script>
+// 密码：qq52020061015
+function checkPwd(){let v=document.getElementById("pwd").value;if(v==="qq52020061015"){document.getElementById("lock").style.display="none";document.getElementById("main").style.display="block";}else alert("暗号不对哦💚");}
+
+// ==========你每天只改这里！！超级简单==========
+// 1.一些开心的事情
+const text1 = `
+在这里写所有开心的小事
+可以换行、写日期、写日常
+每天加新内容直接往下写就行
+`;
+
+// 2.关于我们仨
+const text2 = `
+在这里写你们三个人的回忆
+合照、往事、以前的点点滴滴
+`;
+
+// 3.一些大哭
+const text3 = `
+2026.3.28天气晴
+今天我们家科瑶出发喽,是她入伍的第一天,祝她铮铮,祝她昂扬!
+`;
+
+// 4.碎碎念
+const text4 = `
+日常随口的想念、鸡毛蒜皮
+没头没尾的心里话
+`;
+// ==========================================
+
+function open1(){show("一些开心的事情",text1,"p1");}
+function open2(){show("关于我们仨",text2,"p2");}
+function open3(){show("一些大哭",text3,"p3");}
+function open4(){show("碎碎念",text4,"p4");}
+function show(t,c,cls){document.getElementById("mt").innerText=t;document.getElementById("mc").className="modal-body "+cls;document.getElementById("mc").innerText=c;document.getElementById("m").style.display="flex";}
+function closeM(){document.getElementById("m").style.display="none";}
+</script>
+</body>
+</html>
